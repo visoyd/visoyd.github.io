@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tristan Katwaroo Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-personal: a young engineer showing what he built, confident, no hype
+   IDEA an engineering drawing sheet: drafting grid, title block, dimension callouts, part numbers per project
+   PICTURE the real arcade build photo, large, framed like a drawing view with callout leaders to its subsystems
+   COLOUR drafting white with fine Columbia-blue grid, black ink, Columbia blue #1d4f91 lead, signal red-orange #e2532d for callouts
+   TYPE Archivo 800 display + IBM Plex Sans text, Plex Mono only for part numbers and the title block
+   LAYOUT laptop: name + title block across top, photo view below at full width with callouts; projects as sheets; phone: stack title, photo, text */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfcfe,#0d1420);
+--grid:light-dark(#dce8f5,#18253a);
+--ink:light-dark(#0c1118,#e9eef6);
+--mute:light-dark(#4a5566,#a5b1c2);
+--blue:light-dark(#1d4f91,#7fb2ee);
+--red:light-dark(#d9461f,#ff7a52);
+--panel:light-dark(#ffffff,#121c2b);
+--line:light-dark(#0c1118,#c9d4e3)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;min-height:56px}
+nav b{font:800 18px "Archivo",sans-serif;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--blue)}
+.mono{font:500 13px "IBM Plex Mono",monospace}
+h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px);font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+.hero{padding:clamp(28px,4vw,52px) 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+.lede{font-size:19px;max-width:34em;margin:14px 0 0;color:var(--mute)}
+.lede strong{color:var(--ink);font-weight:600}
+.tb{border:2px solid var(--line);background:var(--panel);display:grid;grid-template-columns:auto minmax(0,1fr)}
+.tb div{padding:8px 12px;border-bottom:1px solid var(--line)}
+.tb div:nth-child(odd){border-right:1px solid var(--line);color:var(--mute)}
+.tb div:nth-last-child(-n+2){border-bottom:0}
+.tb a{overflow-wrap:anywhere}
+.view{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:0;align-items:center}
+.photo{border:2px solid var(--line);background:var(--panel);padding:10px;position:relative}
+.photo img{width:100%;aspect-ratio:255/204;object-fit:cover}
+.photo figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px}
+.co{display:grid;gap:26px}
+.co p{margin:0;position:relative;font-size:15px;line-height:1.35}
+.co b{display:block;font-family:"Archivo",system-ui,sans-serif;font-size:17px;color:var(--red)}
+.co.l p{text-align:right;padding-right:58px}
+.co.r p{padding-left:58px}
+.co.l p::after,.co.r p::before{content:"";position:absolute;top:12px;width:48px;border-top:1.5px solid var(--red)}
+.co.l p::after{right:0}
+.co.r p::before{left:0}
+.co.l p::before,.co.r p::after{content:"";position:absolute;top:8px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.co.l p::before{right:-5px}
+.co.r p::after{left:-5px}
+section{padding:clamp(40px,6vw,80px) 0 0}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:26px}
+.sheet{border:2px solid var(--line);background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);margin-bottom:26px}
+.sheet .pic{border-right:2px solid var(--line);padding:14px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.sheet .pic img{width:100%;object-fit:cover}
+.sheet .txt{padding:clamp(18px,2.5vw,30px)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 14px;color:var(--mute)}
+.meta span{white-space:nowrap}
+.sheet ul{margin:0 0 16px;padding-left:20px}
+.sheet li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1.5px solid var(--blue);color:var(--blue);padding:3px 10px;font-size:14px;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{border:1.5px solid var(--line);padding:10px 12px}
+.stat strong{display:block;font:800 clamp(28px,4vw,40px)/1 "Archivo",system-ui,sans-serif;color:var(--blue)}
+.stat small{color:var(--mute);font-size:14px}
+.fig{position:relative;min-height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0;border:2px solid var(--line);background:var(--panel)}
+.skills div{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.skills h3{font-size:18px;margin-bottom:8px;color:var(--blue)}
+.skills p{margin:0}
+.xp{border:2px solid var(--line);background:var(--panel)}
+.xp div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 18px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.xp div:last-child{border-bottom:0}
+.xp .d{color:var(--mute);white-space:nowrap}
+.xp p{margin:0}
+.xp b{font-weight:600}
+footer{margin-top:clamp(40px,6vw,80px);background:var(--blue);color:#fff;padding:clamp(28px,4vw,48px) 0}
+:root[data-theme=dark] footer{color:#0d1420}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) footer{color:#0d1420}}
+footer h2{margin-bottom:10px}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:17px}
+footer a{color:inherit;font-weight:600;overflow-wrap:anywhere}
+@media (max-width:860px){
+.top{grid-template-columns:minmax(0,1fr)}
+.view{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.photo{grid-column:1/-1;order:-1;margin-bottom:22px}
+.co.l p{text-align:left;padding-right:0;padding-left:58px}
+.co.l p::after{right:auto;left:0}
+.co.l p::before{right:auto;left:-5px}
+.sheet{grid-template-columns:minmax(0,1fr)}
+.sheet .pic{border-right:0;border-bottom:2px solid var(--line)}
+}
+@media (max-width:520px){
+.view{grid-template-columns:minmax(0,1fr)}
+.co{gap:16px}
+.co.r{margin-top:16px}
+.xp div{grid-template-columns:minmax(0,1fr)}
+nav a.opt{display:none}
+}
+@media (prefers-reduced-motion:no-preference){.photo img{transition:transform .4s}.photo:hover img{transform:scale(1.015)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<b>Tristan Katwaroo</b>
+<a href="#projects">Projects</a>
+<a href="#skills" class="opt">Skills</a>
+<a href="#experience" class="opt">Experience</a>
+<a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="top">
+<div>
+<h1>Tristan Katwaroo</h1>
+<p class="lede"><strong>Mechanical engineering student at Columbia University</strong> who designs and builds things, from an Arduino arcade machine to a CubeSat camera module. Seeking a Summer 2027 mechanical engineering internship.</p>
+</div>
+<div class="tb mono" aria-label="Details">
+<div>Degree</div><div>B.S. Mechanical Engineering</div>
+<div>School</div><div>Columbia Engineering (SEAS)</div>
+<div>Class</div><div>May 2029</div>
+<div>Focus</div><div>Robotics · electronics · design</div>
+<div>Email</div><div><a href="mailto:tjk2152@columbia.edu">tjk2152@columbia.edu</a></div>
+</div>
+</div>
+
+<div class="view">
+<div class="co l">
+<p><b>Sensors</b>Detect made baskets automatically</p>
+<p><b>Arduino + C++</b>Scoring logic and timing</p>
+</div>
+<figure class="photo" style="margin:0">
+<img src="arcade.png" alt="The basketball arcade game Tristan built: a backboard with a hoop and net, a ball going in, and a digital scoreboard">
+<figcaption class="mono"><span>View A · Basketball arcade game</span><span>Columbia University · 2026</span></figcaption>
+</figure>
+<div class="co r">
+<p><b>Digital scoreboard</b>Updates the score in real time</p>
+<p><b>Tested + tuned</b>Sensor accuracy, wiring and game logic</p>
+</div>
+</div>
+</div></header>
+
+<main>
+<section id="projects"><div class="wrap">
+<div class="shead"><h2>Projects</h2><span class="mono">3 sheets</span></div>
+
+<article class="sheet">
+<div class="pic">
+<img src="arcade.png" alt="Close-up of the arcade game's backboard, hoop and scoreboard" style="aspect-ratio:255/204">
+<span class="mono">Sheet 1 of 3 · Hardware</span>
+</div>
+<div class="txt">
+<h3>Arduino Basketball Arcade Game</h3>
+<div class="meta mono"><span>Mar – Apr 2026</span><span>Team of 2</span><span>Columbia University</span></div>
+<ul>
+<li>Designed and built an interactive basketball arcade game with sensors that detect made baskets and update a digital scoreboard in real time.</li>
+<li>Programmed the Arduino in C++ to process sensor inputs, run the scoring logic and drive the scoreboard.</li>
+<li>Built and tested the full system: hardware, software and the physical game parts.</li>
+<li>Troubleshot sensor accuracy, wiring and game logic to make scoring reliable during play.</li>
+</ul>
+<div class="tags"><span>Arduino</span><span>C++</span><span>Sensor integration</span><span>Electronics</span><span>Prototyping</span></div>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pic">
+<div class="fig" id="cube" role="img" aria-label="Drawing of a CubeSat with an Earth-imaging camera module on one face"><svg></svg></div>
+<span class="mono">Sheet 2 of 3 · Aerospace structures · illustration</span>
+</div>
+<div class="txt">
+<h3>CubeSat Earth-Imaging Camera Module</h3>
+<div class="meta mono"><span>Sep – Dec 2025</span><span>Columbia Space Initiative</span><span>CubeSat team</span></div>
+<ul>
+<li>Modeled and prototyped an Earth-imaging camera module for a student-built CubeSat, designing within the CubeSat standard's size and mass limits.</li>
+<li>Performed structural analysis on the camera mount and iterated the design based on the results.</li>
+<li>Documented design rationale, analysis and test results that the team used to make technical decisions.</li>
+</ul>
+<div class="tags"><span>CAD</span><span>Structural analysis</span><span>Prototyping</span><span>Technical documentation</span></div>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pic">
+<img src="fryem.png" alt="Fry Em! Roblox game artwork: a smiling pet character, a fried chicken drumstick and the words grows offline and pets" style="aspect-ratio:255/143">
+<div class="stats">
+<div class="stat"><strong>16,000+</strong><small>unique users, first month</small></div>
+<div class="stat"><strong>100+</strong><small>concurrent players, first month</small></div>
+</div>
+<span class="mono">Sheet 3 of 3 · Software</span>
+</div>
+<div class="txt">
+<h3>Orchard Labs · Fry Em! and Sword RNG</h3>
+<div class="meta mono"><span>May 2026 – Present</span><span>Co-founder</span><span>Team of 3</span></div>
+<ul>
+<li>Co-founded a small game studio and launched <em>Fry Em!</em> on Roblox, which reached 16,000+ unique users and 100+ concurrent players in its first month.</li>
+<li>Programmed core systems in Lua: shop, data saving, an interactive tutorial and a grid-based building system.</li>
+<li>Diagnosed and fixed server crashes under high player counts, keeping the game stable through launch growth.</li>
+<li>Modeled 3D assets in Blender, built animations, UI and sound in Roblox Studio, and added features from player feedback.</li>
+<li>Now developing the studio's second game, <em>Sword RNG</em>.</li>
+</ul>
+<div class="tags"><span>Lua</span><span>Roblox Studio</span><span>Blender</span><span>Debugging</span><span>Product launch</span></div>
+</div>
+</article>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<div class="shead"><h2>Skills</h2><span class="mono">Tools I use</span></div>
+<div class="skills">
+<div><h3>CAD and fabrication</h3><p>CAD modeling, Blender 3D modeling, 3D printing, rapid prototyping</p></div>
+<div><h3>Engineering</h3><p>Arduino, embedded systems, electronics, sensor integration, structural analysis</p></div>
+<div><h3>Programming</h3><p>C++, Python (IT Specialist certified), Java, Lua, JavaScript, HTML/CSS (IT Specialist certified)</p></div>
+</div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<div class="shead"><h2>Experience and leadership</h2><span class="mono">Most recent first</span></div>
+<div class="xp">
+<div><span class="d mono">Oct 2026 – Present</span><p><b>Electrical Engineering Administrative Assistant, Columbia University.</b> Assist electrical engineers in the Department of Electrical Engineering with engineering projects and activities.</p></div>
+<div><span class="d mono">Jul 2026 – Present</span><p><b>STEM Educator and Site Director, Club Sci Kidz.</b> Lead hands-on PreK–7th grade lessons in robotics, electronics, LEGO SPIKE and chemistry, and run daily site operations.</p></div>
+<div><span class="d mono">Nov – Dec 2024</span><p><b>Programming Intern, Lumen Technologies.</b> Built the company website and digital ads with HTML, CSS and JavaScript.</p></div>
+<div><span class="d mono">Founder</span><p><b>KorzaVB.</b> Founded a Queens-based volleyball organization that runs competitive events and video content for NYC players.</p></div>
+<div><span class="d mono">Mar 2023 – Present</span><p><b>Columbia University Men's Volleyball Club (CUMVB).</b> Columbia Intramural Division Champion (2025); captained an undefeated 10-0 PSAL varsity team (2024).</p></div>
+<div><span class="d mono">Honors</span><p>NYC Mayor Eric Adams Award of Honor · 1st Place, Infy App Design Challenge (2024) · 3rd Place, Next Step Hackathon · AP Scholar</p></div>
+</div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+<h2>Let's talk about Summer 2027.</h2>
+<div class="row">
+<span>Email: <a href="mailto:tjk2152@columbia.edu">tjk2152@columbia.edu</a></span>
+<span>LinkedIn: <a href="https://www.linkedin.com/in/tristan-katwaroo-b82639264/">linkedin.com/in/tristan-katwaroo-b82639264</a></span>
+<span>Phone: 347-676-8139</span>
+</div>
+</div></footer>
+
+<script>
+{
+const box=document.getElementById('cube');
+const s=box.querySelector('svg');
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight;
+if(!W||!H)return;
+const sz=Math.min(W*0.42,H*0.5);
+const cx=W*0.42,cy=H*0.56;
+const dx=sz*0.5,dy=sz*0.28;
+const x0=cx-sz/2,y0=cy-sz/2;
+// front face, top face, side face
+const front=`${x0},${y0} ${x0+sz},${y0} ${x0+sz},${y0+sz} ${x0},${y0+sz}`;
+const top=`${x0},${y0} ${x0+dx},${y0-dy} ${x0+sz+dx},${y0-dy} ${x0+sz},${y0}`;
+const side=`${x0+sz},${y0} ${x0+sz+dx},${y0-dy} ${x0+sz+dx},${y0+sz-dy} ${x0+sz},${y0+sz}`;
+let cells='';
+const n=3,c=sz/n;
+for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(i===1&&j===1)continue;cells+=`<rect x="${x0+i*c+6}" y="${y0+j*c+6}" width="${c-12}" height="${c-12}" fill="var(--blue)" opacity=".85"/>`}
+const lx=x0+sz/2,ly=y0+sz/2,lr=c*0.42;
+const narrow=W<420;
+const labX=Math.min(W-12,x0+sz+dx+18);
+s.innerHTML=`
+<ellipse cx="${cx+dx/2}" cy="${y0+sz+14}" rx="${sz*0.7}" ry="${sz*0.07}" fill="var(--grid)"/>
+<polygon points="${top}" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+<polygon points="${side}" fill="var(--grid)" stroke="var(--line)" stroke-width="2"/>
+<polygon points="${front}" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+${cells}
+<circle cx="${lx}" cy="${ly}" r="${lr}" fill="var(--ink)"/>
+<circle cx="${lx}" cy="${ly}" r="${lr*0.62}" fill="var(--blue)"/>
+<circle cx="${lx-lr*0.25}" cy="${ly-lr*0.25}" r="${lr*0.18}" fill="#fff" opacity=".8"/>
+<line x1="${x0}" y1="${y0+sz+30}" x2="${x0+sz}" y2="${y0+sz+30}" stroke="var(--red)" stroke-width="1.5"/>
+<line x1="${x0}" y1="${y0+sz+24}" x2="${x0}" y2="${y0+sz+36}" stroke="var(--red)" stroke-width="1.5"/>
+<line x1="${x0+sz}" y1="${y0+sz+24}" x2="${x0+sz}" y2="${y0+sz+36}" stroke="var(--red)" stroke-width="1.5"/>
+<text x="${x0+sz/2}" y="${y0+sz+52}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--red)" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px">CubeSat (illustration)</text>
+${narrow?'':`<line x1="${lx+lr}" y1="${ly}" x2="${labX-6}" y2="${y0-dy-6}" stroke="var(--red)" stroke-width="1.5"/>
+<circle cx="${lx+lr}" cy="${ly}" r="4" fill="var(--red)"/>
+<text x="${labX}" y="${y0-dy-12}" text-anchor="end" font-family="Archivo, system-ui, sans-serif" font-weight="700" font-size="14" fill="var(--red)" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px">Camera module</text>`}
+`;
+};
+const ro=new ResizeObserver(draw);
+ro.observe(s);
+draw();
+}
+</script>
+</body>
+</html>
